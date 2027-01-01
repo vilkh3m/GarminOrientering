@@ -22,7 +22,7 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/app" -w /app --entrypoint bash "$IMAGE" -c '
             set -o pipefail
-            openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -outform DER -out /tmp/key.der
+            openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 2>/dev/null | openssl pkcs8 -topk8 -nocrypt -outform DER -out /tmp/key.der
             monkeyc -e -f monkey.jungle -o /tmp/app.iq -y /tmp/key.der -w -l 2 2>&1 | tee /tmp/build.log || exit 1
             if grep "WARNING" /tmp/build.log | grep -v "launcher icon"; then
               echo "::error::The build has warnings"
