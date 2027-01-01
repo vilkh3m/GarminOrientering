@@ -24,11 +24,11 @@ class VilkOrienteeringView extends WatchUi.DataField {
     // Tracking state
     private var lastLapPosition as Position.Location?;
     private var lastPosition as Position.Location?;
-    private var distance as Double = 0.0d;
-    private var bearing as Double = 0.0d;
-    private var totalDistanceFromLap as Double = 0.0d;
+    protected var distance as Double = 0.0d;
+    protected var bearing as Double = 0.0d;
+    protected var totalDistanceFromLap as Double = 0.0d;
     private var lapResetRequested as Boolean = false;
-    private var resetCount as Number = 0;
+    protected var resetCount as Number = 0;
     private var lapStartTime as Number?;
     private var elapsedTime as Number?;
     private var isActivityStarted as Boolean = false;
