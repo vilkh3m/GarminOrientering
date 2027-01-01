@@ -69,7 +69,7 @@ A manually copied `.prg` file uses the default values.
 | **fēnix 5 Plus** | fēnix 5 Plus, fēnix 5S Plus, fēnix 5X Plus |
 | **epix** | epix (Gen 2) (also quatix 7 Sapphire), epix Pro (Gen 2) 47mm (also quatix 7 Pro), epix Pro (Gen 2) 51mm (also D2 Mach 1 Pro, tactix 7 AMOLED) |
 | **Enduro** | Enduro, Enduro 3 |
-| **Forerunner** | Forerunner 245, 245 Music, 255, 255 Music, 265, 570 47mm, 645 Music, 745, 945, 945 LTE, 955 / Solar, 965, 970 |
+| **Forerunner** | Forerunner 245, 245 Music, 255, 255 Music, 265, 265S, 570 47mm, 645 Music, 745, 945, 945 LTE, 955 / Solar, 965, 970 |
 | **Instinct** | Instinct 3 AMOLED 50mm |
 | **MARQ** | MARQ Adventurer, Athlete, Aviator, Captain, Commander, Driver, Expedition, Golfer |
 | **Venu / vívoactive** | Venu 2, Venu 2 Plus, Venu 3, Venu 4 45mm (also D2 Air X15), vívoactive 3 Music, vívoactive 4 |
@@ -77,13 +77,14 @@ A manually copied `.prg` file uses the default values.
 | **Descent** | Descent Mk2 / Mk2i, Descent Mk2 S, Descent Mk3i 51mm |
 | **Other** | Approach S70 47mm, Darth Vader, First Avenger |
 
-Other devices can be added in `manifest.xml`. Devices with a round 240, 260, 280, 416, 454 or 466 px screen
+Other devices can be added in `manifest.xml`. Devices with a round 240, 260, 280, 360, 416, 454 or 466 px screen
 use layouts already checked in the simulator.
 
 <p align="center">
   <img src="docs/screenshots/dark-fenix7.png" width="200" alt="fēnix 7, dark theme" />
   <img src="docs/screenshots/dark-fenix7s.png" width="200" alt="fēnix 7S, dark theme" />
   <img src="docs/screenshots/light-fenix7xpro.png" width="200" alt="fēnix 7X Pro, light theme" />
+  <img src="docs/screenshots/dark-fr265s.png" width="200" alt="Forerunner 265S, dark theme" />
 </p>
 
 ## Download
