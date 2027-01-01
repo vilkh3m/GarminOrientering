@@ -147,6 +147,10 @@ monkeydo bin/orienteringHelper.prg fenix9pro47mm
 
 The screenshots in this README were taken in the Connect IQ simulator with sample values.
 
+## Security
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 ## Author
 
 Dominik Pietrzak
