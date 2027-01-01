@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Connect IQ SDK 9.3.0 with device files and simulator (v2.11.0), pinned by digest.
+  # Update it when a new watch in manifest.xml is missing from the image.
+  IMAGE: ghcr.io/matco/connectiq-tester@sha256:802009faf9d65f4c321c059038272e027a79b120cf932abbb00856ae7cc4204f
+
+jobs:
+  build:
+    name: Build all watches
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Strict build, no warnings except launcher icon scaling
+        run: |
+          docker run --rm -v "$PWD:/app" -w /app --entrypoint bash "$IMAGE" -c '
+            set -o pipefail
+            openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -outform DER -out /tmp/key.der
+            monkeyc -e -f monkey.jungle -o /tmp/app.iq -y /tmp/key.der -w -l 2 2>&1 | tee /tmp/build.log || exit 1
+            if grep "WARNING" /tmp/build.log | grep -v "launcher icon"; then
+              echo "::error::The build has warnings"
+              exit 1
+            fi'
+
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run tests in the simulator
+        run: docker run --rm -v "$PWD:/app" -w /app "$IMAGE" fenix7
